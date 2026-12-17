@@ -5,7 +5,7 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 
 | ID | Status | Work | Depends on | Evidence required to finish |
 |---|---|---|---|---|
-| P0 | Done | Draft design and backlog | — | Agents-Orchestrator.md and this tracker |
+| P0 | Done | Draft design and backlog | — | [Architecture](architecture.md) and this tracker |
 | M1 | Review | Foundation | P0 | Run the README checks locally and confirm hosted CI on the first push |
 | P1 | Next | Select pilot and seeded defect | — | Pilot and access assumptions documented |
 | A1 | Planned | Create project skeleton and sample consumer | P1 | Clean clone resolves pinned submodule |
@@ -46,3 +46,4 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 | 2026-12-16 | Scope | Recorded local Python MVP, private overrides, explicit delegation and sandbox-only autonomy |
 | 2026-12-16 | Policy | Confirmed read-only dev and staging, disposable batches, human PR approval and escalation boundaries |
 | 2026-12-16 | M1 | Python 3.11.4 passed all three foundation tests and the staged whitespace check. Hosted CI pending. |
+| 2026-12-16 | M1 | Fresh local clone of `541f685` passed all three README tests on Python 3.11.4 and 3.14.3. `git diff --check 67d808b..541f685` passed. Hosted CI on Python 3.11 and 3.13 awaits the first push. |
