@@ -16,3 +16,15 @@ Accepted design direction, 2026-12-16. These decisions describe intended behavio
 | ADR-010 | Separate GitHub App identity | Verify author, committer and authenticated actor separately. Never fall back to personal credentials. |
 | ADR-011 | Reserve promotion for humans | Agents may propose changes to dev. Enforce denied protected writes independently. |
 | ADR-012 | Keep execution local | Test phone access to the Mac independently. Defer cloud parity. |
+
+## Development workflow for this repository
+
+These decisions apply to Agents Orchestrator development. Consumer projects can choose their own review scope and release policies.
+
+| ID | Decision | Rationale and consequence |
+|---|---|---|
+| ADR-013 | Use `dev` as the default branch until the first stable release | Show current work and direct contributions to integration. Revisit the default at release. |
+| ADR-014 | Defer `staging` until separate release validation is needed | Keep `main` for releases and avoid maintaining an idle branch. |
+| ADR-015 | Protect `dev` and `main` with PRs, current passing CI and resolved conversations | Block deletion and force pushes. Require zero formal approvals while solo so the developer can merge their own PRs. Keep merges manual and grant no automation bypass. Verify actor restrictions separately before enabling bot writes. |
+| ADR-016 | Open one PR per independently reviewable task | Keep review and rollback focused. Future projects may choose broader batches. |
+| ADR-017 | Squash task PRs into `dev` and use merge commits for releases into `main` | Keep one integrated commit per task and preserve release ancestry. |

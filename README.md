@@ -27,6 +27,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 - [Decisions](docs/decisions.md) records tradeoffs and unresolved experiments.
 - [Roadmap](docs/roadmap.md) defines milestone demos.
 - [Backlog](docs/backlog.md) tracks individual tasks and evidence.
+- [Contributing](CONTRIBUTING.md) explains branch, review and release conventions.
 - [Development instructions](AGENTS.md) explain how to contribute.
 
 Released under the [MIT License](LICENSE).

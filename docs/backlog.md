@@ -48,3 +48,5 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 | 2026-12-16 | M1 | Python 3.11.4 passed all three foundation tests and the staged whitespace check. Hosted CI pending. |
 | 2026-12-16 | M1 | Fresh local clone of `541f685` passed all three README tests on Python 3.11.4 and 3.14.3. `git diff --check 67d808b..541f685` passed. Hosted CI on Python 3.11 and 3.13 awaits the first push. |
 | 2026-12-16 | M1 | Developer confirmed both GitHub Actions jobs passed on the first push (`7dd19b9`), covering Python 3.11 and 3.13 on Ubuntu. |
+| 2026-12-16 | M1 | Developer confirmed both jobs passed without the Node.js warning after the action upgrades. [PR #1](https://github.com/CarlPatel/agents-orchestrator/pull/1) merged into `dev` at `f6b2417`. |
+| 2026-12-16 | Policy | Agreed on [ADR-013 through ADR-017](decisions.md#development-workflow-for-this-repository). GitHub settings verification pending. |
