@@ -14,6 +14,8 @@ source .venv/bin/activate
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
+CI runs the same tests on Python 3.11, 3.13 and 3.14 for pull requests targeting `dev` or `main` and pushes to either branch. Run the tests locally before opening a pull request.
+
 ## Planned workflow
 
 1. Explicitly request a specialist or the full workflow. Ordinary sessions stay unchanged.

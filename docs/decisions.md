@@ -28,3 +28,4 @@ These decisions apply to Agents Orchestrator development. Consumer projects can 
 | ADR-015 | Protect `dev` and `main` with PRs, current passing CI and resolved conversations | Block deletion and force pushes. Require zero formal approvals while solo so the developer can merge their own PRs. Keep merges manual and grant no automation bypass. Verify actor restrictions separately before enabling bot writes. |
 | ADR-016 | Open one PR per independently reviewable task | Keep review and rollback focused. Future projects may choose broader batches. |
 | ADR-017 | Squash task PRs into `dev` and use merge commits for releases into `main` | Keep one integrated commit per task and preserve release ancestry. |
+| ADR-018 | Test Python 3.11, 3.13 and 3.14 on PRs targeting `dev` or `main` and pushes to either branch | Cover the minimum and two newer interpreters. Avoid duplicate runs on feature pushes while checking the integrated revision after merge. |
