@@ -7,8 +7,8 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 |---|---|---|---|---|
 | P0 | Done | Draft design and backlog | — | [Architecture](architecture.md) and this tracker |
 | M1 | Done | Foundation | P0 | Run the README checks locally and confirm hosted CI on the first push |
-| P1 | Next | Select pilot and seeded defect | — | Pilot and access assumptions documented |
-| A1 | Planned | Create project skeleton and sample consumer | P1 | Clean clone resolves pinned submodule |
+| P1 | Review | Select pilot and seeded defect | — | Pilot and access assumptions documented |
+| A1 | Next | Create project skeleton and sample consumer | P1 | Clean clone resolves pinned submodule |
 | A2 | Planned | Define role, skill and integration configuration | A1 | Valid and invalid examples with expected diagnostics |
 | A3 | Planned | Build shared resolver and validate command | A2 | Tests cover override precedence, conflicts and missing inputs |
 | A4 | Planned | Implement interactive init | A3 | Second run preserves comments and values, adding one integration leaves others unchanged |
@@ -52,3 +52,5 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 | 2026-12-16 | Policy | Agreed on [ADR-013 through ADR-017](decisions.md#development-workflow-for-this-repository). GitHub settings verification pending. |
 | 2026-12-16 | Policy | Developer reported both rulesets configured and default branch changed to `dev`. [PR #2](https://github.com/CarlPatel/agents-orchestrator/pull/2) squash merged at `d8398c5`. |
 | 2026-12-16 | CI | All three tests passed in a disposable clone on Python 3.11.4, 3.13.18 and 3.14.3. Verified the YAML matrix and branch filters for PRs targeting and pushes to `dev` or `main`. Hosted verification and adding the 3.14 required check to both rulesets remain pending. |
+| 2026-12-16 | CI | Developer confirmed all three jobs passed and both rulesets were updated. [PR #3](https://github.com/CarlPatel/agents-orchestrator/pull/3) merged into `dev` at `99158c1`. |
+| 2026-12-16 | P1 | [Pilot plan](pilot.md) records access assumptions, the public shopping cart demo and an independent check for the seeded shipping defect. See ADR-019 through ADR-021. A1 and A6 execution remain pending. |

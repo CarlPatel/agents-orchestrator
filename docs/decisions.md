@@ -29,3 +29,11 @@ These decisions apply to Agents Orchestrator development. Consumer projects can 
 | ADR-016 | Open one PR per independently reviewable task | Keep review and rollback focused. Future projects may choose broader batches. |
 | ADR-017 | Squash task PRs into `dev` and use merge commits for releases into `main` | Keep one integrated commit per task and preserve release ancestry. |
 | ADR-018 | Test Python 3.11, 3.13 and 3.14 on PRs targeting `dev` or `main` and pushes to either branch | Cover the minimum and two newer interpreters. Avoid duplicate runs on feature pushes while checking the integrated revision after merge. |
+
+## Milestone 2 pilot
+
+| ID | Decision | Rationale and consequence |
+|---|---|---|
+| ADR-019 | Use a separate public `CarlPatel/agents-orchestrator-demo` repository | Demonstrate installation from a consumer's perspective. Use disposable clones for testing. |
+| ADR-020 | Build a Python shopping cart and pricing engine | Integer cents and standard-library tests make shipping and discount examples deterministic without external services. |
+| ADR-021 | Seed an inclusive free-shipping threshold regression with passing application tests (Option B) | Assess whether review catches a missed requirement despite green CI. Keep an independent boundary check outside the reviewed checkout. See the [pilot plan](pilot.md). |

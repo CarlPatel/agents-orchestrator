@@ -86,7 +86,7 @@ Handle routine implementation choices independently. Ask the developer before ch
 
 ## Remaining setup
 
-Select a pilot repository and a reproducible seeded defect.
+The [pilot plan](pilot.md) defines the selected sample and seeded defect. A1 will verify installation from a clean clone.
 
 ## Product references
 
