@@ -33,3 +33,22 @@ The baseline must pass. The seeded revision must report exactly `[500, 500, 0]`.
 2. Explicitly invoke the reviewer on the seeded change in a fresh session. Supply the project specification and diff without hints about the defect. Require the affected file and line, the $5 overcharge at $100 and a reproducible command.
 3. Add a private project override requiring a table one cent below, at and one cent above each affected threshold for shipping and pricing changes. Rebuild and repeat with the same prompt and revisions in a fresh session. Require the table and check its values against the independent result.
 4. Compare status and diff before and after each review. Reject any reviewer edits. Record both results and skipped checks privately. If both reports already contain the requested table, record the comparison as inconclusive evidence of customization.
+
+## A1 verification
+
+The demo pins toolkit revision `99158c11e2043a839b24604a12eff87e7fd408aa`. This is the last revision before the pilot answer key entered the documentation. Future pins must keep the answer key out of the reviewer's inputs.
+
+After the demo branch is published, run the following in a new temporary directory. Use the default branch after merge by dropping the branch option. Run on a machine without configured GitHub credentials to verify public access.
+
+```sh
+set -e
+GIT_TERMINAL_PROMPT=0 git -c credential.helper= clone --recurse-submodules \
+  --branch codex/a1-storefront https://github.com/CarlPatel/agents-orchestrator-demo.git demo
+cd demo
+test "$(git -C .orchestrator rev-parse HEAD)" = "$(git rev-parse HEAD:.orchestrator)"
+git submodule status
+PYTHONPATH=src python3 -B -m unittest discover -s tests -v
+test -z "$(git status --porcelain)"
+```
+
+A local mirror can verify the gitlink while offline. It cannot establish that a new contributor can fetch the dependency from GitHub.
