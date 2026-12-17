@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Codex role settings v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["roles"],
+  "properties": {
+    "roles": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"},
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "properties": {
+          "model": {"type": "string", "pattern": "\\S"},
+          "reasoning_effort": {"type": "string", "pattern": "\\S"}
+        }
+      }
+    }
+  }
+}

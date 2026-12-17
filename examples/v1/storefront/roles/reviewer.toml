@@ -1,0 +1,11 @@
+name = "reviewer"
+description = "Review storefront changes."
+instructions = """
+Review the diff against the storefront requirements.
+Report file and line evidence and a reproduction command.
+Leave the checkout unchanged."""
+skills = ["review", "boundary-check"]
+
+[permissions]
+write = false
+delegate = false

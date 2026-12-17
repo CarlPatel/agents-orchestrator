@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project configuration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {"name": {"$ref": "#/$defs/text"}}
+    },
+    "github": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pr_base": {"$ref": "#/$defs/text", "default": "dev"},
+        "branch_prefix": {"$ref": "#/$defs/text", "default": "codex/"},
+        "sandbox_prefix": {"$ref": "#/$defs/text", "default": "ai-dev/"},
+        "draft": {"type": "boolean", "default": true}
+      }
+    },
+    "linear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["team"],
+      "properties": {"team": {"$ref": "#/$defs/text"}}
+    },
+    "role_instructions": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["append"],
+        "properties": {"append": {"$ref": "#/$defs/text"}}
+      }
+    }
+  },
+  "$defs": {"text": {"type": "string", "pattern": "\\S"}}
+}

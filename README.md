@@ -26,6 +26,7 @@ CI runs the same tests on Python 3.11, 3.13 and 3.14 for pull requests targeting
 ## Project guide
 
 - [Architecture](docs/architecture.md) covers the installation contract and permission boundaries.
+- [Configuration v1](docs/configuration.md) defines the planned resolver inputs and validation examples.
 - [Decisions](docs/decisions.md) records tradeoffs and unresolved experiments.
 - [Roadmap](docs/roadmap.md) defines milestone demos.
 - [Backlog](docs/backlog.md) tracks individual tasks and evidence.

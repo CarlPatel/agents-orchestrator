@@ -1,0 +1,8 @@
+name = "pricing-specialist"
+description = "Inspect price calculations."
+instructions = "Check integer arithmetic against the documented pricing rules."
+skills = ["boundary-check"]
+
+[permissions]
+write = false
+delegate = false

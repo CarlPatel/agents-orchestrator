@@ -1,0 +1,212 @@
+# Each case independently replaces one file in storefront/ over defaults/.
+# A missing source removes the file. Paths are relative to the project layer.
+[[case]]
+path = "config.toml"
+source = 'schema_version ='
+phase = "parse"
+code = "syntax"
+field = "$"
+message = "Invalid TOML."
+
+[[case]]
+path = "config.toml"
+source = 'schema_version = 2'
+phase = "schema"
+code = "version"
+field = "schema_version"
+message = "Expected schema version 1."
+
+[[case]]
+path = "config.toml"
+source = 'schema_version = 1.0'
+phase = "toml-type"
+code = "type"
+field = "schema_version"
+message = "Expected a TOML integer."
+
+[[case]]
+path = "config.toml"
+source = '''
+schema_version = 1
+[github]
+token = "placeholder"
+'''
+phase = "schema"
+code = "unknown"
+field = "github.token"
+message = "Unknown field. Keep credentials outside configuration."
+
+[[case]]
+path = "config.toml"
+source = '''
+schema_version = 1
+[linear]
+'''
+phase = "schema"
+code = "required"
+field = "linear.team"
+message = "Provide a team or omit the Linear section."
+
+[[case]]
+path = "runtimes/codex.toml"
+source = '''
+[roles.reviewer]
+modle = "example-model"
+'''
+phase = "schema"
+code = "unknown"
+field = "roles.reviewer.modle"
+message = "Unknown field. Use model."
+
+[[case]]
+path = "roles/reviewer.toml"
+source = '''
+name = "reviewer"
+description = "Review changes."
+instructions = "Read the diff."
+skills = []
+[permissions]
+write = "yes"
+delegate = false
+'''
+phase = "schema"
+code = "type"
+field = "permissions.write"
+message = "Expected a boolean. Use true or false."
+
+[[case]]
+path = "skills/boundary-check/skill.toml"
+source = 'name = "boundary-check"'
+phase = "schema"
+code = "required"
+field = "description"
+message = "Provide a nonblank skill description."
+
+[[case]]
+path = "roles/reviewer.toml"
+source = 'name = "reviewer"'
+phase = "schema"
+code = "required"
+field = "description"
+message = "A replacement must include its own description."
+
+[[case]]
+path = "roles/duplicate.toml"
+source = '''
+name = "reviewer"
+description = "Second reviewer."
+instructions = "Inspect the patch."
+skills = []
+[permissions]
+write = false
+delegate = false
+'''
+phase = "resolve"
+code = "duplicate"
+field = "name"
+message = "Duplicate reviewer in the project layer. Also defined in roles/reviewer.toml."
+
+[[case]]
+path = "roles/pricing-specialist.toml"
+source = '''
+name = "pricing-specialist"
+description = "Check prices."
+instructions = "Check arithmetic."
+skills = ["missing"]
+[permissions]
+write = false
+delegate = false
+'''
+phase = "resolve"
+code = "reference"
+field = "skills[0]"
+message = "Unknown skill missing."
+
+[[case]]
+path = "roles/pricing-specialist.toml"
+source = '''
+name = "pricing-specialist"
+description = "Check prices."
+instructions = "Check arithmetic."
+skills = []
+[permissions]
+write = false
+delegate = true
+'''
+phase = "resolve"
+code = "permission"
+field = "permissions.delegate"
+message = "Only coordinator may delegate."
+
+[[case]]
+path = "config.toml"
+source = '''
+schema_version = 1
+[role_instructions.ghost]
+append = "Review changes."
+'''
+phase = "resolve"
+code = "reference"
+field = "role_instructions.ghost"
+message = "Unknown role ghost."
+
+[[case]]
+path = "runtimes/codex.toml"
+source = '''
+[roles.ghost]
+reasoning_effort = "high"
+'''
+phase = "resolve"
+code = "reference"
+field = "roles.ghost"
+message = "Unknown role ghost."
+
+[[case]]
+path = "skills/boundary-check/instructions.md"
+phase = "resolve"
+code = "missing"
+field = "$"
+message = "Provide instructions.md for boundary-check."
+
+[[case]]
+path = "roles/reviewer.toml"
+source = '''
+name = "reviewer"
+description = "Inspect the diff."
+instructions = "Report defects."
+skills = ["review"]
+[permissions]
+write = true
+delegate = false
+'''
+phase = "resolve"
+code = "permission"
+field = "permissions.write"
+message = "Reviewer must remain read-only."
+
+[[case]]
+path = "roles/pricing-specialist.toml"
+source = '''
+name = "pricing-specialist"
+description = "Check prices."
+instructions = "Check arithmetic."
+skills = ["review", "review"]
+[permissions]
+write = false
+delegate = false
+'''
+phase = "schema"
+code = "duplicate"
+field = "skills"
+message = "List each skill only once."
+
+[[case]]
+path = "skills/boundary-check/skill.toml"
+source = '''
+name = "other"
+description = "Compare outcomes."
+'''
+phase = "resolve"
+code = "name"
+field = "name"
+message = "Skill name must match the directory boundary-check."

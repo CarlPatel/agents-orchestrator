@@ -37,3 +37,19 @@ These decisions apply to Agents Orchestrator development. Consumer projects can 
 | ADR-019 | Use a separate public `CarlPatel/agents-orchestrator-demo` repository | Demonstrate installation from a consumer's perspective. Use disposable clones for testing. |
 | ADR-020 | Build a Python shopping cart and pricing engine | Integer cents and standard-library tests make shipping and discount examples deterministic without external services. |
 | ADR-021 | Seed an inclusive free-shipping threshold regression with passing application tests (Option B) | Assess whether review catches a missed requirement despite green CI. Keep an independent boundary check outside the reviewed checkout. See the [pilot plan](pilot.md). |
+
+## Configuration v1
+
+The [A2 contract](configuration.md) defines inputs and acceptance examples. A3 implements resolution.
+
+| ID | Decision | Rationale and consequence |
+|---|---|---|
+| ADR-022 | Require TOML with integer `schema_version = 1` | Select a contract explicitly and reject unsupported versions. |
+| ADR-023 | Separate project, role, skill and runtime files | Keep the project entry point small and allow independent named replacements. |
+| ADR-024 | Store role instructions as TOML strings with multiline support | Keep responsibilities alongside role metadata. |
+| ADR-025 | Pair skill TOML metadata with Markdown instructions | Reuse procedures across roles and runtimes. |
+| ADR-026 | Isolate model and reasoning settings per role in runtime configuration | Keep provider-specific values out of reusable roles. |
+| ADR-027 | Permit named replacements, additions and explicit role instruction appends | Preserve upstream instructions for narrow customizations. Defer general merging and removal. |
+| ADR-028 | Validate strictly and identify the file, field and remedy | Reject ambiguous configuration before generation. |
+| ADR-029 | Bound explicit write and delegation permissions by orchestration policy | Keep one writer and coordinator-only delegation independently of overrides. |
+| ADR-030 | Support custom roles in the MVP | Projects can add specialists under the same policy without changing the toolkit. |

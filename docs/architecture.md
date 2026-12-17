@@ -30,13 +30,15 @@ In a disposable repository with a small test suite, install the pinned submodule
 ## Installation contract
 
 1. init discovers available integrations, offers missing sections and creates absent files. Repeating it preserves comments, existing values and unrelated files.
-2. validate and build use one resolver. Load defaults, then project overrides. Start with named replacements and additions. Define explicit extension and removal semantics before supporting them. Reject unknown keys and ambiguous names with a file and field location.
+2. validate and build use one resolver. Load defaults, then project overrides. Use named replacements, additions and explicit role instruction appends per the [v1 contract](configuration.md). Defer other extension and removal semantics. Reject unknown keys and ambiguous names with a file and field location.
 3. build previews changes, emits native role files under .codex/agents/ and skills under .agents/skills/, and references scripts in the submodule. Record generated paths and hashes. Halt on unmanaged collisions or manual edits. Rebuilding identical inputs should produce no diff.
 4. update previews a pinned version change, validates compatibility, rebuilds and runs smoke tests. Restore the previous pin and rebuild on failure. Test rollback before publishing a release.
 
-Example project configuration, proposed only
+Example v1 project configuration
 
 ```toml
+schema_version = 1
+
 [github]
 sandbox_prefix = "ai-dev/"
 pr_base = "dev"

@@ -1,0 +1,18 @@
+schema_version = 1
+
+[project]
+name = "storefront"
+
+[github]
+pr_base = "dev"
+branch_prefix = "codex/"
+sandbox_prefix = "ai-dev/"
+draft = true
+
+[linear]
+team = "ENG"
+
+[role_instructions.reviewer]
+append = """
+For shipping and pricing changes, include a table one cent below,
+at and one cent above each affected threshold."""
