@@ -8,8 +8,8 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 | P0 | Done | Draft design and backlog | — | [Architecture](architecture.md) and this tracker |
 | M1 | Done | Foundation | P0 | Run the README checks locally and confirm hosted CI on the first push |
 | P1 | Done | Select pilot and seeded defect | — | Pilot and access assumptions documented |
-| A1 | Review | Create project skeleton and sample consumer | P1 | Clean clone resolves pinned submodule |
-| A2 | Planned | Define role, skill and integration configuration | A1 | Valid and invalid examples with expected diagnostics |
+| A1 | Done | Create project skeleton and sample consumer | P1 | Clean clone resolves pinned submodule |
+| A2 | Review | Define role, skill and integration configuration | A1 | Valid and invalid examples with expected diagnostics |
 | A3 | Planned | Build shared resolver and validate command | A2 | Tests cover override precedence, conflicts and missing inputs |
 | A4 | Planned | Implement interactive init | A3 | Second run preserves comments and values, adding one integration leaves others unchanged |
 | A5 | Planned | Generate ignored native files and preview diffs | A3 | Repeat build gives zero diff, unmanaged files survive, local overrides ignored by default and optionally shareable |
@@ -58,3 +58,5 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 | 2026-12-16 | A1 | Codex on `codex/a1-sample-consumer` and demo `codex/a1-storefront` (`2f910ec`). A fresh recursive clone with a local mirror resolved `99158c1`. All 10 tests passed on Python 3.11, 3.13 and 3.14. The isolated seeded variant passed the suite on 3.14 while the independent check detected the $5 overcharge. |
 | 2026-12-16 | A1 | Anonymous toolkit checkout requested authentication and its GitHub page returned 404. Confirm public access to the toolkit URL and repeat the [clean clone check](pilot.md#a1-verification). Hosted CI pending. |
 | 2026-12-16 | A1 | Blocker cleared. Both the original retry and an isolated credential-free recursive clone of local demo `2f910ec` fetched `99158c1` directly from GitHub and matched the gitlink. The previous 404 was not reproducible. All 10 storefront tests passed on Python 3.11, 3.13 and 3.14 with a clean checkout. The independent check distinguished the healthy and seeded variants again. Remote demo branch verification and hosted CI await publication. |
+| 2026-12-16 | A1 | [Demo #1](https://github.com/CarlPatel/agents-orchestrator-demo/pull/1) merged at `5ef3809` and [toolkit #5](https://github.com/CarlPatel/agents-orchestrator/pull/5) at `8245179`. All six post-merge CI jobs passed. A fresh anonymous recursive clone of the demo default branch resolved the recorded toolkit pin `99158c1` directly from GitHub. |
+| 2026-12-16 | A2 | Codex on `codex/a2-config-schema`. [Contract](configuration.md), ADR-022–030, four structural schemas, two example projects and [18 diagnostic cases](../examples/v1/invalid.toml). Optional structural checks passed with jsonschema 4.26.0. A3 will check semantic diagnostics and resolution. |

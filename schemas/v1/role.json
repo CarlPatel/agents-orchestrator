@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Role v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "instructions", "skills", "permissions"],
+  "properties": {
+    "name": {"$ref": "#/$defs/name"},
+    "description": {"type": "string", "pattern": "\\S"},
+    "instructions": {"type": "string", "pattern": "\\S"},
+    "skills": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/name"}},
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["write", "delegate"],
+      "properties": {
+        "write": {"type": "boolean"},
+        "delegate": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {"name": {"type": "string", "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"}}
+}

@@ -1,0 +1,6 @@
+[roles.reviewer]
+reasoning_effort = "high"
+
+[roles.pricing-specialist]
+model = "example-model"
+reasoning_effort = "medium"
