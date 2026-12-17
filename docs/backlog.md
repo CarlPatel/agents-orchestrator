@@ -1,0 +1,50 @@
+# Agents Orchestrator backlog
+16 December 2026 • Planning baseline
+
+Milestone 1 establishes the repository foundation. Runtime features remain planned. IDs are stable so issues, decisions and PRs can refer back to them.
+
+| ID | Status | Work | Depends on | Evidence required to finish |
+|---|---|---|---|---|
+| P0 | Done | Draft design and backlog | — | [Architecture](architecture.md) and this tracker |
+| M1 | Done | Foundation | P0 | Run the README checks locally and confirm hosted CI on the first push |
+| P1 | Next | Select pilot and seeded defect | — | Pilot and access assumptions documented |
+| A1 | Planned | Create project skeleton and sample consumer | P1 | Clean clone resolves pinned submodule |
+| A2 | Planned | Define role, skill and integration configuration | A1 | Valid and invalid examples with expected diagnostics |
+| A3 | Planned | Build shared resolver and validate command | A2 | Tests cover override precedence, conflicts and missing inputs |
+| A4 | Planned | Implement interactive init | A3 | Second run preserves comments and values, adding one integration leaves others unchanged |
+| A5 | Planned | Generate ignored native files and preview diffs | A3 | Repeat build gives zero diff, unmanaged files survive, local overrides ignored by default and optionally shareable |
+| A6 | Planned | Run single-reviewer demo | A4, A5 | Seeded defect found, override followed, original diff unchanged |
+| B1 | Planned | Add explicit coordinator, implementer and tester | A6 | One writer, parallel reads, coordinator-only spawning, per-role settings and ordinary sessions unaffected |
+| B2 | Planned | Exercise direct communication and fallback | B1 | Same failing example reaches implementer in both modes |
+| B3 | Planned | Add bounded repair and resume | B1 | Forced failure stops, resume invalidates stale test results |
+| B4 | Planned | Local AI sandbox | B1 | Combine two branches, reproduce interaction failure, resolve and retest without touching dev |
+| B5 | Planned | Phone to Mac smoke test | A6 | Launch explicit review remotely, verify host and retrieve result |
+| C1 | Planned | Verify GitHub identity and branch rules | P1 | Sandbox demonstrates allowed and denied operations |
+| C2 | Planned | Automate sandbox-only merges | B4, C1 | Verify App identity, bot attribution, protected destinations denied and no personal fallback |
+| C4 | Planned | Open individual or batch PRs into dev | C2 | Verify both modes, avoid duplicate PRs, invalidate stale checks when base or head moves, preserve open PR branches and require human merge |
+| C3 | Deferred | Verify cloud compatibility | A6 | Record checkout, discovery, identity and credential results |
+| D1 | Deferred | Read Linear issue | B1 | Scope and acceptance criteria extracted without issue edits |
+| D2 | Deferred | Add optional Linear synchronization | D1, C2 | Retry avoids duplicate links and preserves local progress |
+| E1 | Planned | Add update and rollback | A6 | Incompatible update restores working version and overrides |
+| E2 | Planned | Prepare public release | E1, B3, B4 | License selected, setup and troubleshooting tested from clean clone, version tagged |
+| F3 | Deferred | Use stable orchestrator on itself | E2 | Independent installation and repair path verified before first self-hosted task |
+| F1 | Idea | Plugin packaging | A6 | Compare installation, version pinning and override behavior |
+| F2 | Idea | Parallel writers in isolated worktrees | B3 | Demonstrate conflict handling and final integrated tests |
+
+## Tracking routine
+
+- Move a row from Next to Active when work starts. Record the owner and branch.
+- For Blocked work, record the reason and the smallest action that unblocks it.
+- Use Review when a patch exists. Mark Done after verification and attach a PR, commit or reproducible result in the log.
+- Manage this project manually. Linear support is for consuming projects only.
+
+## Completion log
+
+| Date | ID | Evidence |
+|---|---|---|
+| 2026-12-16 | P0 | Initial architecture, open decisions, pilot scenario and acceptance checks drafted |
+| 2026-12-16 | Scope | Recorded local Python MVP, private overrides, explicit delegation and sandbox-only autonomy |
+| 2026-12-16 | Policy | Confirmed read-only dev and staging, disposable batches, human PR approval and escalation boundaries |
+| 2026-12-16 | M1 | Python 3.11.4 passed all three foundation tests and the staged whitespace check. Hosted CI pending. |
+| 2026-12-16 | M1 | Fresh local clone of `541f685` passed all three README tests on Python 3.11.4 and 3.14.3. `git diff --check 67d808b..541f685` passed. Hosted CI on Python 3.11 and 3.13 awaits the first push. |
+| 2026-12-16 | M1 | Developer confirmed both GitHub Actions jobs passed on the first push (`7dd19b9`), covering Python 3.11 and 3.13 on Ubuntu. |
