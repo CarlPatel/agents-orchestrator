@@ -11,6 +11,6 @@ Start from the latest `dev` and open one pull request per independently reviewab
 
 ## Review and release
 
-The maintainer reviews the final diff and merges manually. While this is a solo project, no separate GitHub approval is required. Resolve review conversations and ensure the branch is current with its target. Both Python 3.11 and 3.13 CI jobs must pass on the current revision. Refresh checks if the inputs change.
+The maintainer reviews the final diff and merges manually. While this is a solo project, no separate GitHub approval is required. Resolve review conversations and ensure the branch is current with its target. All three CI jobs (Python 3.11, 3.13 and 3.14) must pass on the current revision. Refresh checks if the inputs change.
 
 Squash task PRs into `dev`. Keep the source branch until the PR is merged or closed. For releases, open a PR from `dev` into `main` and use a merge commit. Defer a separate `staging` branch until a release needs it.

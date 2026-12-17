@@ -50,3 +50,5 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 | 2026-12-16 | M1 | Developer confirmed both GitHub Actions jobs passed on the first push (`7dd19b9`), covering Python 3.11 and 3.13 on Ubuntu. |
 | 2026-12-16 | M1 | Developer confirmed both jobs passed without the Node.js warning after the action upgrades. [PR #1](https://github.com/CarlPatel/agents-orchestrator/pull/1) merged into `dev` at `f6b2417`. |
 | 2026-12-16 | Policy | Agreed on [ADR-013 through ADR-017](decisions.md#development-workflow-for-this-repository). GitHub settings verification pending. |
+| 2026-12-16 | Policy | Developer reported both rulesets configured and default branch changed to `dev`. [PR #2](https://github.com/CarlPatel/agents-orchestrator/pull/2) squash merged at `d8398c5`. |
+| 2026-12-16 | CI | All three tests passed in a disposable clone on Python 3.11.4, 3.13.18 and 3.14.3. Verified the YAML matrix and branch filters for PRs targeting and pushes to `dev` or `main`. Hosted verification and adding the 3.14 required check to both rulesets remain pending. |
