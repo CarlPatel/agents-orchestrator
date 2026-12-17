@@ -1,16 +1,84 @@
 """Structural checks. Never forward parser messages containing input values."""
 
 import json
+from dataclasses import fields as model_fields
 from difflib import get_close_matches
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError
+
+from .models import GitHub, Linear, Permissions, Role
+from ..runtimes.codex import CodexSettings
+
+
+class IncompatibleSchema(ValueError):
+    def __init__(self, kind):
+        self.path = f"schemas/v1/{kind}.json"
+        super().__init__(f"Incompatible toolkit schema {self.path}")
+
+
+def check_references(kind, schema):
+    # V1 uses only direct references to local, non-recursive definitions.
+    allowed = {f"#/$defs/{name}" for name in schema.get("$defs", {})}
+
+    def walk(node, in_defs=False):
+        if isinstance(node, list):
+            for child in node:
+                walk(child, in_defs)
+        elif isinstance(node, dict):
+            if "$dynamicRef" in node or ("$ref" in node and (in_defs or node["$ref"] not in allowed)):
+                raise IncompatibleSchema(kind)
+            for key, child in node.items():
+                walk(child, in_defs or key == "$defs")
+
+    walk(schema)
+
+
+def check_contract(kind, schema):
+    def names(model):
+        return {field.name for field in model_fields(model)}
+
+    # A valid JSON Schema (even {}) need not describe a usable v1 table.
+    def table(node, keys, required=None):
+        if (node.get("type") != "object" or node.get("additionalProperties") is not False
+                or set(node["properties"]) != set(keys)
+                or set(node.get("required", [])) != set(keys if required is None else required)):
+            raise IncompatibleSchema(kind)
+        return node["properties"]
+
+    if kind == "config":
+        fields = table(schema, ("schema_version", "project", "github", "linear", "role_instructions"),
+                       ("schema_version",))
+        table(fields["project"], ("name",))
+        table(fields["linear"], names(Linear))
+        table(fields["role_instructions"]["additionalProperties"], ("append",))
+        github = table(fields["github"], names(GitHub), ())
+        defaults = {key: spec["default"] for key, spec in github.items()}
+        if not Draft202012Validator(schema).is_valid({"schema_version": 1, "github": defaults}):
+            raise IncompatibleSchema(kind)
+    elif kind == "role":
+        fields = table(schema, names(Role))
+        table(fields["permissions"], names(Permissions))
+    elif kind == "skill":
+        table(schema, ("name", "description"))
+    else:
+        fields = table(schema, ("roles",))
+        table(fields["roles"]["additionalProperties"], names(CodexSettings), ())
 
 
 def validators(root: Path) -> dict[str, Draft202012Validator]:
     result = {}
     for kind in ("config", "role", "skill", "runtimes/codex"):
-        schema = json.loads((root / f"{kind}.json").read_text(encoding="utf-8"))
+        try:
+            schema = json.loads((root / f"{kind}.json").read_text(encoding="utf-8"))
+            Draft202012Validator.check_schema(schema)
+            if not isinstance(schema, dict):
+                raise IncompatibleSchema(kind)
+            check_references(kind, schema)
+            check_contract(kind, schema)
+        except (SchemaError, KeyError, AttributeError, TypeError, ValueError) as exc:
+            raise IncompatibleSchema(kind) from exc
         result[kind] = Draft202012Validator(schema)
     return result
 

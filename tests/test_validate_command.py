@@ -71,3 +71,23 @@ class CommandTests(unittest.TestCase):
         (self.toolkit / "schemas/v1/role.json").unlink()
         result = self.invoke("--json", status=3)
         self.assertEqual(json.loads(result.stdout)["errors"][0]["code"], "operation")
+
+    def test_incompatible_schemas_are_operational_errors(self):
+        self.config.write_text("schema_version=1\n[github]")
+        schema = self.toolkit / "schemas/v1/config.json"
+        missing_default = json.loads(schema.read_text())
+        del missing_default["properties"]["github"]["properties"]["draft"]["default"]
+        missing_ref = json.loads(schema.read_text())
+        del missing_ref["$defs"]
+        external_ref = json.loads(schema.read_text())
+        external_ref["properties"]["project"]["properties"]["name"]["$ref"] = "https://example.invalid/schema"
+        cases = ({}, False, {"type": "bad"}, missing_default, missing_ref, external_ref)
+        for index, value in enumerate(cases):
+            with self.subTest(index=index):
+                schema.write_text(json.dumps(value))
+                result = self.invoke("--json", status=3)
+                self.assertEqual(result.stderr, "")
+                report = json.loads(result.stdout)
+                self.assertFalse(report["valid"])
+                self.assertEqual(report["errors"][0]["code"], "operation")
+                self.assertIn("config.json", report["errors"][0]["path"])

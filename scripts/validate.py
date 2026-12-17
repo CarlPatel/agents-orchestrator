@@ -37,29 +37,34 @@ def main():
     args = parser.parse_args()
     try:
         from agents_orchestrator.config import InvalidConfig, resolve
-
-        try:
-            config = resolve(args.project, toolkit=TOOLKIT)
-        except InvalidConfig as exc:
-            return report(args, {"valid": False, "errors": [asdict(e) for e in exc.errors]}, 1)
+        from agents_orchestrator.config.validation import IncompatibleSchema
     except ImportError:
-        message = "Check toolkit dependencies. Install the project in a virtual environment."
-    except (OSError, RuntimeError, ValueError):
-        message = "Could not read the project or toolkit. Check paths, permissions and schemas."
-    else:
-        result = {
-            "valid": True, "schema_version": config.schema_version, "errors": [],
-            "counts": {"roles": len(config.roles), "skills": len(config.skills),
-                       "integrations": len(config.integrations)},
-        }
-        if args.verbose:
-            result["sources"] = {
-                key: [asdict(s) for s in history]
-                for key, history in sorted(config.sources.items())
-            }
-        return report(args, result, 0)
+        return operation_error(args, "Check toolkit dependencies. Install the project in a virtual environment.")
 
-    error = {"layer": "toolkit", "path": ".", "field": "$", "code": "operation", "message": message}
+    try:
+        config = resolve(args.project, toolkit=TOOLKIT)
+    except InvalidConfig as exc:
+        return report(args, {"valid": False, "errors": [asdict(e) for e in exc.errors]}, 1)
+    except IncompatibleSchema as exc:
+        return operation_error(args, "Restore the v1 schema from the matching toolkit revision.", exc.path)
+    except (OSError, RuntimeError, ValueError):
+        return operation_error(args, "Could not read the project or toolkit. Check paths, permissions and schemas.")
+
+    result = {
+        "valid": True, "schema_version": config.schema_version, "errors": [],
+        "counts": {"roles": len(config.roles), "skills": len(config.skills),
+                   "integrations": len(config.integrations)},
+    }
+    if args.verbose:
+        result["sources"] = {
+            key: [asdict(s) for s in history]
+            for key, history in sorted(config.sources.items())
+        }
+    return report(args, result, 0)
+
+
+def operation_error(args, message, path="."):
+    error = {"layer": "toolkit", "path": path, "field": "$", "code": "operation", "message": message}
     return report(args, {"valid": False, "errors": [error]}, 3)
 
 

@@ -154,3 +154,54 @@ class ResolverTests(unittest.TestCase):
         self.assertEqual(self.errors()[0].field, "permissions.write")
         coordinator.write_text(coordinator.read_text().replace("write = true", "write = false"))
         self.assertTrue(self.resolve().roles["coordinator"].permissions.delegate)
+
+    def test_dangling_optional_directories(self):
+        for folder in ("roles", "skills", "runtimes"):
+            path = self.local / folder
+            path.rename(self.local / f"saved-{folder}")
+            path.symlink_to(f"missing-{folder}", target_is_directory=True)
+        self.assertEqual([(e.path, e.code) for e in self.errors()],
+                         [(folder, "path") for folder in ("roles", "runtimes", "skills")])
+
+    def test_skill_discovery_ignores_files_but_checks_directories(self):
+        skills = self.local / "skills"
+        (skills / "README.md").write_text("Documentation")
+        original = skills / "boundary-check"
+        original.rename(self.local / "linked")
+        original.symlink_to("../linked", target_is_directory=True)
+        self.assertIn("boundary-check", self.resolve().skills)
+        (skills / "unfinished").mkdir()
+        self.assertEqual({e.path for e in self.errors()}, {
+            "skills/unfinished/skill.toml", "skills/unfinished/instructions.md",
+        })
+
+    def test_skill_links_must_resolve_inside_layer(self):
+        skills = self.local / "skills"
+        (skills / "broken").symlink_to("gone", target_is_directory=True)
+        (skills / "outside").symlink_to(self.defaults / "skills/review", target_is_directory=True)
+        self.assertEqual([(e.path, e.code) for e in self.errors()],
+                         [("skills/broken", "path"), ("skills/outside", "path")])
+
+    def test_independent_config_and_runtime_diagnostics(self):
+        self.config.write_text(
+            'schema_version=1\n[github]\ndraft="true"\n'
+            '[role_instructions.ghost]\nappend="Extra"\n'
+            '[role_instructions.invalid]\nappend=42'
+        )
+        (self.local / "runtimes/codex.toml").write_text(
+            '[roles.reviewer]\nmodle="example"\n[roles.other]\nmodel="example"'
+        )
+        self.assertEqual({(e.field, e.code) for e in self.errors()}, {
+            ("github.draft", "type"), ("role_instructions.ghost", "reference"),
+            ("role_instructions.invalid.append", "type"),
+            ("roles.reviewer.modle", "unknown"), ("roles.other", "reference"),
+        })
+
+    def test_independent_role_diagnostics(self):
+        path = self.local / "roles/reviewer.toml"
+        path.write_text('name="reviewer"\ndescription=1\ninstructions="Read"\n'
+                        'skills=["missing"]\n[permissions]\nwrite=true\ndelegate=false')
+        self.assertEqual({(e.field, e.code) for e in self.errors()}, {
+            ("description", "type"), ("permissions.write", "permission"),
+            ("skills[0]", "reference"),
+        })

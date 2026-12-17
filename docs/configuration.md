@@ -6,7 +6,7 @@ The shared resolver uses [structural schemas](../schemas/v1) and [examples](../e
 
 Read UTF-8 TOML with Python 3.11+ `tomllib`. Apply the corresponding JSON Schema Draft 2020-12 document to each parsed table. Reject unsupported TOML types before conversion. In particular, `1.0` and `true` cannot stand in for integer `1`. Keep multiline instructions as text. Every table is closed except for the named entries described below. All text must contain a non-whitespace character.
 
-The shared root is `.orchestrator/defaults/`. The project root is `.orchestrator-local/`, ignored by default. Paths below are relative to those roots. Only the project supplies `config.toml`. The required version there governs all files. Directories for optional definitions may be absent.
+The shared root is `.orchestrator/defaults/`. The project root is `.orchestrator-local/`, ignored by default. Paths below are relative to those roots. Only the project supplies `config.toml`. The required version there governs all files. Directories for optional definitions may be absent. Broken directory links are errors. Skill discovery ignores ordinary files alongside skill directories and checks each directory for both required files.
 
 | Path | Contract |
 |---|---|
@@ -68,7 +68,7 @@ For example, in the project layer:
 roles/reviewer.toml permissions.write [type] Expected a boolean. Use true or false.
 ```
 
-The parse, TOML type and structural phases are per-file checks. The resolve cases specify A3 behavior across files and policy. Stop before generation on errors.
+The parse, TOML type and structural phases are per-file checks. The resolve cases specify A3 behavior across files and policy. Report independent references and permission violations even when another field in the same file is invalid. Never return a partial configuration. Stop before generation on errors.
 
 ### Check the fixtures
 
@@ -96,6 +96,6 @@ By default the command prints a summary on success or diagnostics on standard er
 | 0 | Valid configuration |
 | 1 | Invalid or incomplete project inputs |
 | 2 | Invalid command arguments |
-| 3 | Operational failure such as unavailable dependencies or unreadable schemas |
+| 3 | Operational failure such as unavailable dependencies or unreadable or incompatible toolkit schemas |
 
 The shared Python API is `agents_orchestrator.config.resolve(project, toolkit=checkout)`, with both paths supplied as `pathlib.Path` objects. Pass a trusted source checkout. A successful call returns immutable `ResolvedConfig` data. Invalid configuration raises `InvalidConfig` with ordered diagnostics and no partial result. Validation neither reads integration credentials nor calls services, invokes agents or generates output. A valid result says nothing about remote access, model availability or runtime enforcement.

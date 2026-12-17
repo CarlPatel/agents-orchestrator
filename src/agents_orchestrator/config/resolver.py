@@ -52,16 +52,31 @@ def resolve(project: Path, *, toolkit: Path) -> ResolvedConfig:
             {".", "skills", f"skills/{name}/skill.toml", f"skills/{name}/instructions.md"}
         )
 
-    for name, role in roles.items():
-        owner = local if name in local.roles else shared
+    def check_role(owner, name, data, invalid):
         path = f"roles/{name}.toml"
-        if role.permissions.delegate and name != "coordinator":
-            owner.error(path, "permissions.delegate", "permission", "Only coordinator may delegate.")
-        if role.permissions.write and name in ("reviewer", "tester", "coordinator"):
-            owner.error(path, "permissions.write", "permission", f"{name.title()} must remain read-only.")
-        for index, skill in enumerate(role.skills):
-            if unknown_skill(skill):
-                owner.error(path, f"skills[{index}]", "reference", f"Unknown skill {skill}.")
+        permissions = data.get("permissions")
+        if isinstance(permissions, dict):
+            if permissions.get("delegate") is True and name != "coordinator":
+                owner.error(path, "permissions.delegate", "permission", "Only coordinator may delegate.")
+            if permissions.get("write") is True and name in ("reviewer", "tester", "coordinator"):
+                owner.error(path, "permissions.write", "permission", f"{name.title()} must remain read-only.")
+        if isinstance(data.get("skills"), list):
+            for index, skill in enumerate(data["skills"]):
+                key = f"skills[{index}]"
+                if key not in invalid and unknown_skill(skill):
+                    owner.error(path, key, "reference", f"Unknown skill {skill}.")
+
+    for layer in (shared, local):
+        for name, data in layer.roles.items():
+            if layer is shared and (name in local.roles or name in local.role_checks):
+                continue
+            check_role(layer, name, data, ())
+        for name, (data, invalid) in layer.role_checks.items():
+            if layer is local or name not in local.roles:
+                check_role(layer, name, data, invalid)
+        for path, key, name in layer.reference_checks:
+            if unknown_role(name):
+                layer.error(path, key, "reference", f"Unknown role {name}.")
 
     for name in settings:
         if unknown_role(name):

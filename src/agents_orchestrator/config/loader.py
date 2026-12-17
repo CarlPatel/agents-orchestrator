@@ -18,6 +18,9 @@ class Layer:
     roles: dict = field(default_factory=dict)
     skills: dict = field(default_factory=dict)
     runtime: dict = field(default_factory=dict)
+    # Diagnostic-only inputs never participate in merging or model construction.
+    role_checks: dict = field(default_factory=dict)
+    reference_checks: list = field(default_factory=list)
 
     def error(self, path, key, code, message):
         self.errors.append(Diagnostic(self.name, str(path), key, code, message))
@@ -30,6 +33,9 @@ class Layer:
             resolved = None
         if resolved is None or not resolved.is_relative_to(self.root):
             self.error(relative, "$", "path", "Keep definitions inside their source root.")
+            return None
+        if path.is_symlink() and not resolved.exists():
+            self.error(relative, "$", "path", "Repair the broken symbolic link.")
             return None
         return resolved
 
@@ -58,7 +64,26 @@ class Layer:
         failures = list(issues(self.validators[kind], data, kind))
         for failure in failures:
             self.error(relative, *failure)
-        return None if failures else data
+        if failures:
+            self.collect_checks(relative, kind, data, failures)
+            return None
+        return data
+
+    def collect_checks(self, path, kind, data, failures):
+        """Keep only independently checkable inputs from an invalid table."""
+        fields = {key for key, _, _ in failures}
+        if kind == "role" and "name" not in fields and data.get("name") == path.stem:
+            self.role_checks[path.stem] = (data, fields)
+        elif kind in ("config", "runtimes/codex"):
+            if kind == "config" and "schema_version" in fields:
+                return
+            group = "role_instructions" if kind == "config" else "roles"
+            entries = data.get(group)
+            if isinstance(entries, dict):
+                for name in entries:
+                    key = f"{group}.{name}"
+                    if not any(f == key or f.startswith(key + ".") for f in fields):
+                        self.reference_checks.append((path, key, name))
 
     def entries(self, folder):
         directory = self.checked(folder)
@@ -79,6 +104,9 @@ class Layer:
                     continue
                 path, expected = entry, entry.stem
             else:
+                target = self.checked(entry)
+                if target is None or not target.is_dir():
+                    continue
                 path, expected = entry / "skill.toml", entry.name
             data = self.table(path, kind)
             if kind == "skill":
