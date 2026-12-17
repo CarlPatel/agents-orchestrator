@@ -1,6 +1,6 @@
 # Configuration schema v1
 
-This is the input contract for the A3 resolver. A2 supplies [structural schemas](../schemas/v1) and [examples](../examples/v1). It does not install files, run a reviewer or enable remote operations.
+The shared resolver uses [structural schemas](../schemas/v1) and [examples](../examples/v1). It does not install files, run a reviewer or enable remote operations.
 
 ## Files and types
 
@@ -72,4 +72,30 @@ The parse, TOML type and structural phases are per-file checks. The resolve case
 
 ### Check the fixtures
 
-The README suite checks fixture layout, TOML syntax and diagnostic records using the standard library. For full structural checks, run `python tests/check_schemas.py -v` in a disposable Python 3.11+ environment with `jsonschema>=4.18,<5` installed. This optional development check validates the schema documents, accepts the valid files and checks expected structural failures. A3 will exercise the resolver diagnostics.
+Follow the [development setup](../README.md#develop-locally). The structural checks validate the schema documents and the examples. The main suite applies each diagnostic fixture to a fresh copy of the storefront inputs and checks the resolver output.
+
+## Validation command
+
+Run `python .orchestrator/scripts/validate.py` from the consumer root or pass `--project PATH`. The script always uses its own toolkit checkout for shared defaults and schemas. The included defaults provide a review skill and reviewer. The synthetic fixture defaults are separate test data.
+
+Prefer appending when you want to keep upstream behavior. For example, put this in `.orchestrator-local/config.toml`:
+
+```toml
+schema_version = 1
+
+[role_instructions.reviewer]
+append = "Include a boundary table for any pricing change."
+```
+
+For complete control, supply a full `.orchestrator-local/roles/reviewer.toml`. A replacement stops inheriting upstream changes to that role. If both are supplied, the append applies to the replacement.
+
+By default the command prints a summary on success or diagnostics on standard error. Use `--verbose` for definition history, including replacement and append paths. Use `--json` for a single JSON object on standard output. Combine the flags for JSON provenance. Success includes `valid`, `schema_version`, `counts`, an empty `errors` list and optional `sources`. Failure includes `valid = false` and `errors` with layer, path, field, code and message. CLI usage errors use argparse's standard error output.
+
+| Exit | Meaning |
+|---|---|
+| 0 | Valid configuration |
+| 1 | Invalid or incomplete project inputs |
+| 2 | Invalid command arguments |
+| 3 | Operational failure such as unavailable dependencies or unreadable schemas |
+
+The shared Python API is `agents_orchestrator.config.resolve(project, toolkit=checkout)`, with both paths supplied as `pathlib.Path` objects. Pass a trusted source checkout. A successful call returns immutable `ResolvedConfig` data. Invalid configuration raises `InvalidConfig` with ordered diagnostics and no partial result. Validation neither reads integration credentials nor calls services, invokes agents or generates output. A valid result says nothing about remote access, model availability or runtime enforcement.

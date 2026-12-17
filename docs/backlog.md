@@ -10,8 +10,8 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 | P1 | Done | Select pilot and seeded defect | — | Pilot and access assumptions documented |
 | A1 | Done | Create project skeleton and sample consumer | P1 | Clean clone resolves pinned submodule |
 | A2 | Done | Define role, skill and integration configuration | A1 | Valid and invalid examples with expected diagnostics |
-| A3 | Next | Build shared resolver and validate command | A2 | Tests cover override precedence, conflicts and missing inputs |
-| A4 | Planned | Implement interactive init | A3 | Second run preserves comments and values, adding one integration leaves others unchanged |
+| A3 | Review | Build shared resolver and validate command | A2 | Tests cover override precedence, conflicts and missing inputs |
+| A4 | Planned | Implement interactive init and isolated toolkit environment | A3 | Second run preserves comments and values, adding one integration leaves others unchanged |
 | A5 | Planned | Generate ignored native files and preview diffs | A3 | Repeat build gives zero diff, unmanaged files survive, local overrides ignored by default and optionally shareable |
 | A6 | Planned | Run single-reviewer demo | A4, A5 | Seeded defect found, override followed, original diff unchanged |
 | B1 | Planned | Add explicit coordinator, implementer and tester | A6 | One writer, parallel reads, coordinator-only spawning, per-role settings and ordinary sessions unaffected |
@@ -61,3 +61,5 @@ Milestone 1 establishes the repository foundation. Runtime features remain plann
 | 2026-12-16 | A1 | [Demo #1](https://github.com/CarlPatel/agents-orchestrator-demo/pull/1) merged at `5ef3809` and [toolkit #5](https://github.com/CarlPatel/agents-orchestrator/pull/5) at `8245179`. All six post-merge CI jobs passed. A fresh anonymous recursive clone of the demo default branch resolved the recorded toolkit pin `99158c1` directly from GitHub. |
 | 2026-12-16 | A2 | Codex on `codex/a2-config-schema`. [Contract](configuration.md), ADR-022–030, four structural schemas, two example projects and [18 diagnostic cases](../examples/v1/invalid.toml). Optional structural checks passed with jsonschema 4.26.0. A3 will check semantic diagnostics and resolution. |
 | 2026-12-16 | A2 | [PR #6](https://github.com/CarlPatel/agents-orchestrator/pull/6) merged at `5b9dd05` with the reviewed schema and examples unchanged. All three post-merge Python jobs passed. A3 will verify the resolver against the 18 diagnostic cases. |
+| 2026-12-16 | A3 | Codex on `codex/a3-resolver`. Implement the shared resolver and validation script against the v1 fixtures. |
+| 2026-12-16 | A3 | Shared resolver and [validation command](configuration.md#validation-command) implemented. Disposable checkout checks cover all 18 diagnostic fixtures, independent errors, replacement and append precedence, immutability, offline validation, redaction and exit codes. README installation and minimal validation passed. Hosted CI pending. |

@@ -53,3 +53,14 @@ The [A2 contract](configuration.md) defines inputs and acceptance examples. A3 i
 | ADR-028 | Validate strictly and identify the file, field and remedy | Reject ambiguous configuration before generation. |
 | ADR-029 | Bound explicit write and delegation permissions by orchestration policy | Keep one writer and coordinator-only delegation independently of overrides. |
 | ADR-030 | Support custom roles in the MVP | Projects can add specialists under the same policy without changing the toolkit. |
+
+## A3 resolution and validation
+
+| ID | Decision | Rationale and consequence |
+|---|---|---|
+| ADR-031 | Use tomllib and jsonschema 4.18 to below 5 | Reuse the v1 schemas and check TOML-specific types before structural validation. |
+| ADR-032 | Share an immutable typed result between validation and build | Keep runtime settings separate. Resolve once per invocation and expose no partial configuration on errors. |
+| ADR-033 | Ship a Python script in the pinned submodule with optional `--project` | Keep validation available from source. Default to the current project directory. |
+| ADR-034 | Collect independent diagnostics with stable codes and source locations | Skip dependent checks when their inputs are invalid. Offer human output, verbose provenance and JSON without exposing configuration contents. |
+| ADR-035 | Track definition, replacement and append sources | Recommend appending instructions to retain upstream improvements. Keep complete named replacement available for full control. |
+| ADR-036 | Validate offline and read-only | No initialization, repairs, generated output, credential checks or agent invocation. A4 will manage an isolated environment under `.orchestrator-local/`. |
